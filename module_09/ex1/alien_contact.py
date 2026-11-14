@@ -5,8 +5,6 @@ from pydantic import BaseModel, Field, ValidationError, model_validator
 
 
 class ContactType(str, Enum):
-    """Tipos permitidos de contato alienígena."""
-
     RADIO = "radio"
     VISUAL = "visual"
     PHYSICAL = "physical"
@@ -14,8 +12,6 @@ class ContactType(str, Enum):
 
 
 class AlienContact(BaseModel):
-    """Modelo para logs de contato alienígena com regras customizadas."""
-
     contact_id: str = Field(..., min_length=5, max_length=15)
     timestamp: datetime
     location: str = Field(..., min_length=3, max_length=100)
@@ -28,7 +24,6 @@ class AlienContact(BaseModel):
 
     @model_validator(mode="after")
     def validate_contact_rules(self) -> "AlienContact":
-        """Valida regras de negócio cruzadas após a validação individual."""
         if not self.contact_id.startswith("AC"):
             raise ValueError('Contact ID must start with "AC"')
 
@@ -57,7 +52,6 @@ def main() -> None:
     print("Alien Contact Log Validation")
     print("=" * 40)
 
-    # 1. Contato válido
     try:
         valid_contact = AlienContact(
             contact_id="AC_2024_001",
